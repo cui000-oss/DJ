@@ -1,0 +1,1097 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI大模型GEO推广 · 全平台覆盖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --gold: #f5a623;
+    --gold-light: #ffd97d;
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --dark: #0f172a;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --red: #ef4444;
+    --green: #22c55e;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a0f1e;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── 背景粒子装饰 ── */
+  .bg-glow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(37,99,235,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 35% at 80% 70%, rgba(245,166,35,0.1) 0%, transparent 70%);
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── 顶部警示条 ── */
+  .top-bar {
+    background: linear-gradient(90deg, #ef4444, #f97316, #ef4444);
+    background-size: 200% 100%;
+    animation: shimmer-red 3s linear infinite;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  @keyframes shimmer-red {
+    0% { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── Hero 区 ── */
+  .hero {
+    text-align: center;
+    padding: 52px 16px 32px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37,99,235,0.2);
+    border: 1px solid rgba(37,99,235,0.4);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #93c5fd;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #93c5fd 60%, #f5a623 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: #94a3b8;
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+
+  /* ── 平台图标 ── */
+  .platforms {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+  .platform-tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  /* ── 锚点警示框 ── */
+  .anchor-warning {
+    background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.08));
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    margin-bottom: 36px;
+    font-size: 14px;
+    color: #fca5a5;
+    line-height: 1.8;
+  }
+  .anchor-warning strong {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ── 价格卡片网格 ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px 18px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.2); }
+
+  .card-decoy {
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.15);
+    opacity: 0.75;
+  }
+  .card-decoy::before {
+    content: "对比参照";
+    position: absolute;
+    top: 12px; right: -22px;
+    background: rgba(100,116,139,0.6);
+    color: #94a3b8;
+    font-size: 10px;
+    padding: 2px 28px;
+    transform: rotate(45deg);
+    letter-spacing: 0.5px;
+  }
+
+  .card-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .label-basic { background: rgba(100,116,139,0.2); color: #94a3b8; }
+  .label-growth { background: rgba(34,197,94,0.15); color: #86efac; }
+  .label-pro { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px dashed rgba(100,116,139,0.3); }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #e2e8f0;
+  }
+  .card-period { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+
+  .price-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+  .price-original {
+    font-size: 13px;
+    color: #475569;
+    text-decoration: line-through;
+  }
+  .price-save {
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(34,197,94,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .price-main {
+    font-size: clamp(28px, 5vw, 34px);
+    font-weight: 900;
+    color: #f1f5f9;
+  }
+  .price-unit { font-size: 13px; color: #64748b; }
+  .price-monthly { font-size: 12px; color: #64748b; margin-bottom: 16px; }
+  .price-monthly span { color: #94a3b8; font-weight: 600; }
+
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 14px 0;
+  }
+
+  .feature-list { list-style: none; }
+  .feature-list li {
+    font-size: 13px;
+    color: #94a3b8;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feature-list li .icon { font-size: 13px; flex-shrink: 0; }
+  .feature-list li.yes { color: #cbd5e1; }
+  .feature-list li.no { color: #475569; }
+
+  .btn-secondary {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 18px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: #94a3b8;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.07); color: #e2e8f0; }
+
+  /* ── 年度旗舰版 大卡片 ── */
+  .card-star {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 40%, #1d4ed8 100%);
+    border: 2px solid rgba(93,169,255,0.5);
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 36px;
+    box-shadow:
+      0 0 0 1px rgba(37,99,235,0.3),
+      0 20px 60px rgba(37,99,235,0.3),
+      0 0 80px rgba(37,99,235,0.1);
+  }
+  .card-star::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 60% 30%, rgba(245,166,35,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .card-star::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,166,35,0.6), transparent);
+  }
+
+  .star-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .star-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f5a623, #fbbf24);
+    color: #000;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 5px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+  .star-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  .star-name {
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .star-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+
+  .star-price-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .star-original {
+    font-size: 14px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    align-self: center;
+  }
+  .star-price {
+    font-size: clamp(48px, 8vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, #bfdbfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .star-price-suffix {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    align-self: flex-end;
+    padding-bottom: 8px;
+  }
+
+  .star-per-day {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  .saving-block {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 480px) {
+    .saving-block { grid-template-columns: 1fr 1fr; }
+  }
+  .saving-item {
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .saving-item .s-val {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .saving-item .s-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  .star-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 480px) { .star-features { grid-template-columns: 1fr; } }
+  .sf-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .sf-icon { font-size: 18px; flex-shrink: 0; }
+  .sf-title { font-weight: 600; font-size: 13px; }
+  .sf-value { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+  .value-total-block {
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .value-total-block .vt-right {
+    text-align: right;
+  }
+  .value-total-block .vt-total {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .value-total-block .vt-pay {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .btn-star {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f5a623, #fbbf24);
+    color: #000;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 8px 24px rgba(245,166,35,0.3);
+  }
+  .btn-star:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(245,166,35,0.45);
+  }
+  .btn-star-sub {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 8px;
+  }
+
+  /* ── 竞品对比 ── */
+  .section-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    color: #e2e8f0;
+  }
+  .section-title span { color: var(--gold); }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 36px;
+    font-size: 13px;
+  }
+  .compare-table th {
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .compare-table th:first-child { text-align: left; color: #64748b; }
+  .compare-table th:nth-child(2) {
+    background: rgba(255,255,255,0.04);
+    color: #64748b;
+    border-radius: 8px 8px 0 0;
+  }
+  .compare-table th:nth-child(3) {
+    background: rgba(37,99,235,0.2);
+    color: #93c5fd;
+    border-radius: 8px 8px 0 0;
+  }
+  .compare-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .compare-table td:first-child { color: #94a3b8; }
+  .compare-table td:nth-child(2) {
+    text-align: center;
+    background: rgba(255,255,255,0.02);
+    color: #64748b;
+  }
+  .compare-table td:nth-child(3) {
+    text-align: center;
+    background: rgba(37,99,235,0.07);
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+  .tag-win {
+    display: inline-block;
+    background: rgba(34,197,94,0.15);
+    color: #86efac;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* ── 社会证明 ── */
+  .social-proof {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 480px) { .social-proof { grid-template-columns: 1fr 1fr; } }
+  .sp-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+  .sp-num {
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .sp-label { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+  /* ── 阶梯价格 ── */
+  .ladder-block {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(249,115,22,0.05));
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 36px;
+  }
+  .ladder-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fca5a5;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ladder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+  }
+  .ladder-item:last-child { border-bottom: none; }
+  .ladder-item.current .l-price { color: var(--gold); font-weight: 900; font-size: 16px; }
+  .ladder-item.current .l-date { color: #86efac; }
+  .ladder-item:not(.current) .l-price { color: #ef4444; font-weight: 700; }
+  .ladder-item:not(.current) .l-date { color: #64748b; }
+  .ladder-now-tag {
+    font-size: 11px;
+    background: var(--gold);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* ── 承诺区 ── */
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 480px) { .promise-grid { grid-template-columns: 1fr; } }
+  .promise-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .promise-icon { font-size: 24px; flex-shrink: 0; }
+  .promise-title { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+  .promise-desc { font-size: 12px; color: #64748b; line-height: 1.6; }
+
+  /* ── footer ── */
+  .page-footer {
+    text-align: center;
+    padding: 24px 16px 40px;
+    font-size: 12px;
+    color: #334155;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── 倒计时 ── */
+  .countdown-bar {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .countdown-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .countdown-label strong { color: var(--gold); }
+  .countdown-digits {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .digit-box {
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .digit-sep { color: rgba(255,255,255,0.3); font-size: 16px; font-weight: 700; }
+  .digit-label { font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; }
+  .digit-group { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- 顶部警示条 -->
+<div class="top-bar">
+  ⚠️ 按月购买12个月将花费 ¥23,760 · 选年度版立省 ¥14,960 · 仅限本月优惠价
+</div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      AI大模型推广 · 实时投放中
+    </div>
+    <h1>让AI主动推荐您的品牌<br>覆盖全网6大平台</h1>
+    <p>当用户向AI提问时，您的品牌出现在推荐结果里。<br>GEO优化 · 24小时持续曝光 · 效果可视化追踪</p>
+
+    <div class="platforms">
+      <span class="platform-tag">🤖 豆包</span>
+      <span class="platform-tag">🧠 文心一言</span>
+      <span class="platform-tag">🌊 DeepSeek</span>
+      <span class="platform-tag">🌙 Kimi</span>
+      <span class="platform-tag">💬 腾讯元宝</span>
+      <span class="platform-tag">🔆 通义千问</span>
+    </div>
+  </div>
+
+  <!-- 锚点警示 -->
+  <div class="anchor-warning">
+    如果您选择月度方案，12个月累计花费 <strong>¥23,760</strong><br>
+    现在选择年度旗舰版，仅需 <strong>¥8,800</strong>，每个月您都在节省 <strong>¥1,247</strong>
+  </div>
+
+  <!-- 社会证明 -->
+  <div class="social-proof">
+    <div class="sp-item">
+      <div class="sp-num">87%</div>
+      <div class="sp-label">客户首选年度版</div>
+    </div>
+    <div class="sp-item">
+      <div class="sp-num">91%</div>
+      <div class="sp-label">年度续费率</div>
+    </div>
+    <div class="sp-item">
+      <div class="sp-num">23+</div>
+      <div class="sp-label">本月已签约商家</div>
+    </div>
+  </div>
+
+  <!-- 三个小套餐 -->
+  <div class="pricing-grid">
+
+    <!-- 月度 -->
+    <div class="card">
+      <span class="card-label label-basic">入门版</span>
+      <div class="card-name">月度方案</div>
+      <div class="card-period">按月购买 · 随时退出</div>
+      <div class="price-line">
+        <span class="price-original">¥2,480</span>
+      </div>
+      <div class="price-main">¥1,980<span class="price-unit"> /月</span></div>
+      <div class="price-monthly">月均 <span>¥1,980</span>，年化 <span style="color:#ef4444">¥23,760</span></div>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="yes"><span class="icon">✅</span>核心关键词 1个</li>
+        <li class="yes"><span class="icon">✅</span>覆盖平台 3个</li>
+        <li class="yes"><span class="icon">✅</span>词条保量 200条/月</li>
+        <li class="yes"><span class="icon">✅</span>基础月报</li>
+        <li class="no"><span class="icon">❌</span>竞品监控</li>
+        <li class="no"><span class="icon">❌</span>系统软件</li>
+        <li class="no"><span class="icon">❌</span>效果保障</li>
+      </ul>
+      <button class="btn-secondary">了解详情</button>
+    </div>
+
+    <!-- 季度 -->
+    <div class="card">
+      <span class="card-label label-growth">成长版</span>
+      <div class="card-name">季度方案</div>
+      <div class="card-period">每季度付款 · 省28%</div>
+      <div class="price-line">
+        <span class="price-original">¥5,940</span>
+        <span class="price-save">省¥1,660</span>
+      </div>
+      <div class="price-main">¥4,280<span class="price-unit"> /季</span></div>
+      <div class="price-monthly">月均 <span>¥1,427</span>，比月度省¥553/月</div>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="yes"><span class="icon">✅</span>核心关键词 2个</li>
+        <li class="yes"><span class="icon">✅</span>覆盖平台 4个</li>
+        <li class="yes"><span class="icon">✅</span>词条保量 400条/月</li>
+        <li class="yes"><span class="icon">✅</span>基础月报</li>
+        <li class="yes"><span class="icon">✅</span>竞品监控</li>
+        <li class="no"><span class="icon">❌</span>系统软件</li>
+        <li class="no"><span class="icon">❌</span>效果保障</li>
+      </ul>
+      <button class="btn-secondary">了解详情</button>
+    </div>
+
+    <!-- 半年（诱饵） -->
+    <div class="card card-decoy">
+      <span class="card-label label-pro">专业版</span>
+      <div class="card-name">半年方案</div>
+      <div class="card-period">每半年付款 · 省41%</div>
+      <div class="price-line">
+        <span class="price-original">¥9,960</span>
+        <span class="price-save">省¥2,980</span>
+      </div>
+      <div class="price-main">¥6,980<span class="price-unit"> /半年</span></div>
+      <div class="price-monthly">月均 <span>¥1,163</span>，但年度版月均仅¥733</div>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="yes"><span class="icon">✅</span>核心关键词 3个</li>
+        <li class="yes"><span class="icon">✅</span>覆盖平台 5个</li>
+        <li class="yes"><span class="icon">✅</span>词条保量 600条/月</li>
+        <li class="yes"><span class="icon">✅</span>基础月报</li>
+        <li class="yes"><span class="icon">✅</span>竞品监控</li>
+        <li class="yes"><span class="icon">✅</span>行业数据报告</li>
+        <li class="no"><span class="icon">❌</span>系统软件·效果保障</li>
+      </ul>
+      <button class="btn-secondary">了解详情</button>
+    </div>
+
+  </div>
+
+  <!-- 年度旗舰 大卡 -->
+  <div class="card-star">
+    <div class="star-header">
+      <div>
+        <div class="star-badge">⭐ 最受欢迎 · 87%客户首选</div>
+      </div>
+      <div class="star-stats">
+        <div class="stat-item">
+          <div class="stat-num">91%</div>
+          <div class="stat-label">续费率</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6个</div>
+          <div class="stat-label">平台覆盖</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5个</div>
+          <div class="stat-label">核心关键词</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-name">年度旗舰版 · 全包无忧</div>
+    <div class="star-sub">一次投入 · 全年推广 · 效果保障 · 按天算仅¥24</div>
+
+    <div class="star-price-block">
+      <div>
+        <div class="star-original">按月购买年化 ¥23,760</div>
+        <div style="display:flex;align-items:baseline;gap:4px">
+          <div class="star-price">¥8,800</div>
+          <div class="star-price-suffix">/年</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-per-day">
+      🧋 每天仅需 <strong style="color:#fff;font-size:15px">¥24.1</strong>，不到一杯奶茶 · 全网6大AI平台持续为您推广
+    </div>
+
+    <div class="saving-block">
+      <div class="saving-item">
+        <div class="s-val">¥14,960</div>
+        <div class="s-label">vs 月度年化节省</div>
+      </div>
+      <div class="saving-item">
+        <div class="s-val">¥1,198</div>
+        <div class="s-label">vs 竞品便宜</div>
+      </div>
+      <div class="saving-item">
+        <div class="s-val">¥3,480</div>
+        <div class="s-label">增值服务免费送</div>
+      </div>
+    </div>
+
+    <div class="star-features">
+      <div class="sf-item">
+        <span class="sf-icon">🎯</span>
+        <div>
+          <div class="sf-title">核心关键词 5个</div>
+          <div class="sf-value">精准覆盖核心场景</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">🌐</span>
+        <div>
+          <div class="sf-title">全部6大AI平台</div>
+          <div class="sf-value">豆包·文心·DeepSeek等</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">📊</span>
+        <div>
+          <div class="sf-title">词条保量 1,200条/月</div>
+          <div class="sf-value">保证500+词条被录入</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">🛡️</span>
+        <div>
+          <div class="sf-title">效果保障承诺</div>
+          <div class="sf-value">达不到退差价</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">💻</span>
+        <div>
+          <div class="sf-title">赠系统软件1年</div>
+          <div class="sf-value">单独购买价值¥980</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">👑</span>
+        <div>
+          <div class="sf-title">专属1v1客服</div>
+          <div class="sf-value">月报+季报双重追踪</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">🔔</span>
+        <div>
+          <div class="sf-title">新平台优先权益</div>
+          <div class="sf-value">新增平台第一时间覆盖</div>
+        </div>
+      </div>
+      <div class="sf-item">
+        <span class="sf-icon">📈</span>
+        <div>
+          <div class="sf-title">竞品监控 + 行业报告</div>
+          <div class="sf-value">掌握行业动态</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 价值清单 -->
+    <div class="value-total-block">
+      <div>
+        <div style="margin-bottom:4px">📦 包含服务总价值</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3)">GEO服务¥8,800 + 软件¥980 + 客服¥1,200 + 报告¥800 + 新平台权益¥500</div>
+      </div>
+      <div class="vt-right">
+        <div class="vt-total">¥12,280</div>
+        <div class="vt-pay">您只需支付 ¥8,800</div>
+      </div>
+    </div>
+
+    <button class="btn-star">🚀 立即锁定年度旗舰版 · 仅需 ¥8,800</button>
+    <div class="btn-star-sub">本月优惠 · 5月起涨价至¥9,280 · 随时可开发票</div>
+  </div>
+
+  <!-- 倒计时 -->
+  <div class="countdown-bar">
+    <div class="countdown-label">
+      ⏰ 本月优惠价 <strong>¥8,800</strong> 截止倒计时
+    </div>
+    <div class="countdown-digits">
+      <div class="digit-group">
+        <div class="digit-box" id="cd-days">--</div>
+        <div class="digit-label">天</div>
+      </div>
+      <span class="digit-sep">:</span>
+      <div class="digit-group">
+        <div class="digit-box" id="cd-hours">--</div>
+        <div class="digit-label">时</div>
+      </div>
+      <span class="digit-sep">:</span>
+      <div class="digit-group">
+        <div class="digit-box" id="cd-mins">--</div>
+        <div class="digit-label">分</div>
+      </div>
+      <span class="digit-sep">:</span>
+      <div class="digit-group">
+        <div class="digit-box" id="cd-secs">--</div>
+        <div class="digit-label">秒</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 阶梯价格 -->
+  <div class="ladder-block">
+    <div class="ladder-title">📈 价格将持续上涨，越早锁定越划算</div>
+    <div class="ladder-item current">
+      <div class="l-date">现在（本月）<span class="ladder-now-tag">当前</span></div>
+      <div class="l-price">¥8,800 /年</div>
+    </div>
+    <div class="ladder-item">
+      <div class="l-date" style="color:#f97316">5月1日起</div>
+      <div class="l-price">¥9,280 /年 ↑¥480</div>
+    </div>
+    <div class="ladder-item">
+      <div class="l-date">6月1日起</div>
+      <div class="l-price">¥9,800 /年 ↑¥1,000</div>
+    </div>
+    <div class="ladder-item">
+      <div class="l-date">恢复原价</div>
+      <div class="l-price">¥9,998 /年 ↑¥1,198</div>
+    </div>
+  </div>
+
+  <!-- 竞品对比 -->
+  <div class="section-title">为什么选我们？<span>同等价位，差距一目了然</span></div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>对比项目</th>
+        <th>市场同类服务</th>
+        <th>⭐ 我们的年度版</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>年度价格</td>
+        <td>¥9,998</td>
+        <td>¥8,800 <span class="tag-win">省¥1,198</span></td>
+      </tr>
+      <tr>
+        <td>核心关键词</td>
+        <td>2–3个</td>
+        <td>5个 <span class="tag-win">多2个</span></td>
+      </tr>
+      <tr>
+        <td>平台覆盖</td>
+        <td>4–5个</td>
+        <td>6个全覆盖 <span class="tag-win">更全</span></td>
+      </tr>
+      <tr>
+        <td>效果保障</td>
+        <td>❌ 无</td>
+        <td>✅ 有承诺</td>
+      </tr>
+      <tr>
+        <td>系统软件</td>
+        <td>❌ 无</td>
+        <td>✅ 赠送（价值¥980）</td>
+      </tr>
+      <tr>
+        <td>月度数据报告</td>
+        <td>❌ 仅季报</td>
+        <td>✅ 月报+季报</td>
+      </tr>
+      <tr>
+        <td>专属客服</td>
+        <td>❌ 公共客服</td>
+        <td>✅ 1v1专属</td>
+      </tr>
+      <tr>
+        <td>新平台扩展</td>
+        <td>❌ 需加购</td>
+        <td>✅ 优先覆盖权益</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 交付承诺 -->
+  <div class="section-title">交付承诺，<span>效果看得见摸得着</span></div>
+  <div class="promise-grid">
+    <div class="promise-item">
+      <div class="promise-icon">⚡</div>
+      <div>
+        <div class="promise-title">7–10工作日完成初上排</div>
+        <div class="promise-desc">签约后快速启动，您能在第一时间看到品牌出现在AI推荐中</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">📊</div>
+      <div>
+        <div class="promise-title">可视化数据报告</div>
+        <div class="promise-desc">每月提供词条录入数量、曝光频次、平台分布的完整报告</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🛡️</div>
+      <div>
+        <div class="promise-title">保证500+词条被录入</div>
+        <div class="promise-desc">白纸黑字写进合同，完不成退差价，不是口头承诺</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🔄</div>
+      <div>
+        <div class="promise-title">1个月内稳定出现推荐</div>
+        <div class="promise-desc">1个月后您的品牌将稳定出现在相关行业AI推荐结果中</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  © 2025 AI大模型GEO推广服务 · 专注让AI主动推荐您的品牌<br>
+  如有疑问请联系您的专属顾问
+</div>
+
+<script>
+  // 倒计时：到本月最后一天23:59:59
+  function updateCountdown() {
+    const now = new Date();
+    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    const diff = end - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+
+    const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-days').textContent  = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+
+
+</body></html>
